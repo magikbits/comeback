@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Bot Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        
+        .stat-value {
+            color: #333;
+            font-size: 2em;
+            font-weight: bold;
+        }
+        
+        .stat-value.positive {
+            color: #10b981;
+        }
+        
+        .stat-value.negative {
+            color: #ef4444;
+        }
+        
+        .filters {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .filter-group label {
+            font-size: 0.85em;
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .filter-group select,
+        .filter-group input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.95em;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #5568d3;
+        }
+
+        button.danger {
+            background: #ef4444;
+        }
+
+        button.danger:hover {
+            background: #dc2626;
+        }
+
+        button.danger:disabled {
+            background: #fca5a5;
+            cursor: not-allowed;
+        }
+
+        .trades-section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .trades-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .trades-header h2 {
+            color: #333;
+        }
+        
+        .refresh-btn {
+            padding: 8px 16px;
+            font-size: 0.9em;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        thead {
+            background: #f8f9fa;
+        }
+        
+        th {
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .badge.buy {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge.sell {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .pnl.positive {
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        .pnl.negative {
+            color: #ef4444;
+            font-weight: 600;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .pagination button {
+            padding: 8px 16px;
+        }
+
+        .pagination button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Trading Bot Dashboard</h1>
+            <p class="subtitle">Real-time trade monitoring and analytics</p>
+        </header>
+
+        <div id="error-message" class="error" style="display: none;"></div>
+
+        <div class="stats-grid" id="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Trades</div>
+                <div class="stat-value" id="total-trades">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total P&L</div>
+                <div class="stat-value" id="total-pnl">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Win Rate</div>
+                <div class="stat-value" id="win-rate">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Avg P&L</div>
+                <div class="stat-value" id="avg-pnl">-</div>
+            </div>
+        </div>
+
+        <div class="filters">
+            <div class="filter-group">
+                <label>Symbol</label>
+                <select id="filter-symbol">
+                    <option value="">All Symbols</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Side</label>
+                <select id="filter-side">
+                    <option value="">All</option>
+                    <option value="BUY">BUY</option>
+                    <option value="SELL">SELL</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Start Date</label>
+                <input type="date" id="filter-start-date">
+            </div>
+            <div class="filter-group">
+                <label>End Date</label>
+                <input type="date" id="filter-end-date">
+            </div>
+            <button onclick="applyFilters()">Apply Filters</button>
+            <button onclick="clearFilters()">Clear</button>
+        </div>
+
+        <div class="trades-section">
+            <div class="trades-header">
+                <h2>Recent Trades</h2>
+                <div style="display: flex; gap: 10px;">
+                    <button class="refresh-btn" onclick="loadData()">🔄 Refresh</button>
+                    <button class="refresh-btn danger" onclick="clearAllTrades()">🗑️ Clear All Trades</button>
+                </div>
+            </div>
+
+            <div id="trades-container">
+                <div class="loading">Loading trades...</div>
+            </div>
+
+            <div class="pagination" id="pagination" style="display: none;">
+                <button onclick="previousPage()" id="prev-btn">← Previous</button>
+                <span id="page-info">Page 1</span>
+                <button onclick="nextPage()" id="next-btn">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 0;
+        const pageSize = 50;
+        let totalTrades = 0;
+
+        async function loadStatistics() {
+            try {
+                const response = await fetch('/api/statistics');
+                const stats = await response.json();
+
+                document.getElementById('total-trades').textContent = stats.total_trades;
+
+                const pnlElement = document.getElementById('total-pnl');
+                pnlElement.textContent = `$${stats.total_pnl.toFixed(2)}`;
+                pnlElement.className = 'stat-value ' + (stats.total_pnl >= 0 ? 'positive' : 'negative');
+
+                document.getElementById('win-rate').textContent = `${stats.win_rate.toFixed(1)}%`;
+
+                const avgPnlElement = document.getElementById('avg-pnl');
+                avgPnlElement.textContent = `$${stats.avg_pnl.toFixed(2)}`;
+                avgPnlElement.className = 'stat-value ' + (stats.avg_pnl >= 0 ? 'positive' : 'negative');
+            } catch (error) {
+                console.error('Error loading statistics:', error);
+                showError('Failed to load statistics');
+            }
+        }
+
+        async function loadSymbols() {
+            try {
+                const response = await fetch('/api/symbols');
+                const symbols = await response.json();
+
+                const select = document.getElementById('filter-symbol');
+                symbols.forEach(symbol => {
+                    const option = document.createElement('option');
+                    option.value = symbol;
+                    option.textContent = symbol;
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Error loading symbols:', error);
+            }
+        }
+
+        async function loadTrades() {
+            try {
+                const params = new URLSearchParams({
+                    limit: pageSize,
+                    offset: currentPage * pageSize
+                });
+
+                // Add filters
+                const symbol = document.getElementById('filter-symbol').value;
+                const side = document.getElementById('filter-side').value;
+                const startDate = document.getElementById('filter-start-date').value;
+                const endDate = document.getElementById('filter-end-date').value;
+
+                if (symbol) params.append('symbol', symbol);
+                if (side) params.append('side', side);
+                if (startDate) params.append('start_date', startDate + 'T00:00:00');
+                if (endDate) params.append('end_date', endDate + 'T23:59:59');
+
+                const response = await fetch(`/api/trades?${params}`);
+                const data = await response.json();
+
+                totalTrades = data.total;
+                displayTrades(data.trades);
+                updatePagination(data);
+            } catch (error) {
+                console.error('Error loading trades:', error);
+                showError('Failed to load trades');
+            }
+        }
+
+        function displayTrades(trades) {
+            const container = document.getElementById('trades-container');
+
+            if (trades.length === 0) {
+                container.innerHTML = '<div class="loading">No trades found</div>';
+                return;
+            }
+
+            let html = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Symbol</th>
+                            <th>Side</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Total Value</th>
+                            <th>P&L</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            trades.forEach(trade => {
+                const timestamp = new Date(trade.timestamp).toLocaleString();
+                const pnlClass = trade.pnl ? (trade.pnl >= 0 ? 'positive' : 'negative') : '';
+                const pnlValue = trade.pnl !== null ? `$${trade.pnl.toFixed(2)}` : '-';
+
+                html += `
+                    <tr>
+                        <td>${timestamp}</td>
+                        <td><strong>${trade.symbol}</strong></td>
+                        <td><span class="badge ${trade.side.toLowerCase()}">${trade.side}</span></td>
+                        <td>${trade.quantity}</td>
+                        <td>$${trade.price.toFixed(2)}</td>
+                        <td>$${trade.total_value.toFixed(2)}</td>
+                        <td class="pnl ${pnlClass}">${pnlValue}</td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        function updatePagination(data) {
+            const pagination = document.getElementById('pagination');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const pageInfo = document.getElementById('page-info');
+
+            pagination.style.display = 'flex';
+
+            prevBtn.disabled = currentPage === 0;
+            nextBtn.disabled = !data.has_more;
+
+            const totalPages = Math.ceil(totalTrades / pageSize);
+            pageInfo.textContent = `Page ${currentPage + 1} of ${totalPages || 1}`;
+        }
+
+        function previousPage() {
+            if (currentPage > 0) {
+                currentPage--;
+                loadTrades();
+            }
+        }
+
+        function nextPage() {
+            currentPage++;
+            loadTrades();
+        }
+
+        function applyFilters() {
+            currentPage = 0;
+            loadData();
+        }
+
+        function clearFilters() {
+            document.getElementById('filter-symbol').value = '';
+            document.getElementById('filter-side').value = '';
+            document.getElementById('filter-start-date').value = '';
+            document.getElementById('filter-end-date').value = '';
+            currentPage = 0;
+            loadData();
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        function showSuccess(message) {
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            errorDiv.style.background = '#d1fae5';
+            errorDiv.style.color = '#065f46';
+            setTimeout(() => {
+                errorDiv.style.display = 'none';
+                errorDiv.style.background = '#fee2e2';
+                errorDiv.style.color = '#991b1b';
+            }, 3000);
+        }
+
+        async function clearAllTrades() {
+            if (!confirm('Are you sure you want to delete ALL trades? This action cannot be undone!')) {
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/trades', {
+                    method: 'DELETE'
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to clear trades');
+                }
+
+                const result = await response.json();
+                showSuccess(result.message);
+
+                // Reset to first page and reload data
+                currentPage = 0;
+                await loadData();
+            } catch (error) {
+                console.error('Error clearing trades:', error);
+                showError('Failed to clear trades: ' + error.message);
+            }
+        }
+
+        async function loadData() {
+            await Promise.all([
+                loadStatistics(),
+                loadTrades()
+            ]);
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSymbols();
+            loadData();
+
+            // Auto-refresh every 5 seconds
+            setInterval(loadData, 5000);
+        });
+    </script>
+</body>
+</html>
+

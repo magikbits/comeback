@@ -1,0 +1,208 @@
+Technical Design Specification: Scalable Algorithmic Trading Platform
+
+Version: 1.0
+Status: Draft
+Objective: To build a modular, event-driven trading engine capable of supporting multiple brokers, concurrent strategies, and high-fidelity backtesting.
+
+1. Functional Requirements
+
+The system must meet the following core requirements:
+
+Multi-Broker Support: The core logic must be agnostic to the exchange. Switching from Binance to Interactive Brokers should require zero code changes in the strategy.
+
+Multi-Strategy Support: The engine must run multiple strategies simultaneously (e.g., "Trend Following on BTC" and "Mean Reversion on AAPL") without blocking.
+
+Unified Backtesting: The exact same strategy code used for live trading must be used for backtesting. No "rewriting for production."
+
+Observability: A decoupled dashboard must provide real-time insight into PnL, open positions, and active orders.
+
+Scalability: The architecture must handle high-throughput event processing (100+ strategies) via an asynchronous event loop.
+
+2. System Architecture: The "Onion" Model
+
+The system is designed in layers, with the Event Engine at the center. Inner layers do not know about outer layers.
+
+Layer 1: Core Infrastructure (The Kernel)
+
+Event Engine: The heartbeat of the system. It maintains a priority queue of events and dispatches them to listeners.
+
+Event Object: A standard data structure for all communications (e.g., Event(type='TICK', data={...})).
+
+Layer 2: Abstraction Layer (The Interface)
+
+Broker Interface (HAL): An abstract base class defining how the bot talks to the world.
+
+Data Interface: An abstract base class defining how the bot requests historical or streaming data.
+
+Layer 3: Logic Layer (The Brains)
+
+Strategy Base Class: The template that all user strategies must inherit from.
+
+Risk Manager: A middleware that intercepts orders before they reach the broker.
+
+Layer 4: Implementation Layer (The Drivers)
+
+Live Broker Adapters: BinanceAdapter, IBKRAdapter.
+
+Backtest Broker Adapter: PaperTradingAdapter (Simulates fills and slippage).
+
+Layer 5: Interface Layer (The Skin)
+
+Persistence Engine: Saves trades/events to a database (SQLite/PostgreSQL).
+
+API Server: FastAPI/Flask server providing data to the UI.
+
+Web Dashboard: React/HTML frontend.
+
+3. Component Interactions & Data Flow
+
+Scenario A: Market Data Update (Tick)
+
+Source: The BinanceAdapter receives a WebSocket message.
+
+Normalization: The adapter converts the raw JSON into a standard TickEvent.
+
+Dispatch: The adapter pushes the TickEvent into the Event Engine.
+
+Processing: The Event Engine pops the event and notifies all subscribers (e.g., TrendStrategy).
+
+Reaction: TrendStrategy.on_tick() executes. It calculates an indicator.
+
+Decision: The strategy decides to buy. It generates a SignalEvent.
+
+Scenario B: Order Execution (Signal to Trade)
+
+Signal: The Event Engine picks up the SignalEvent.
+
+Risk Check: The Risk Manager analyzes the signal (Checking: Max Drawdown, Daily Limits).
+
+If Rejected: A LogEvent is fired ("Risk limit exceeded").
+
+If Approved: The signal is converted into an OrderRequest.
+
+Routing: The OrderRequest is sent to the BrokerAdapter.
+
+Submission: The adapter calls the exchange API (e.g., ccxt.create_order).
+
+Confirmation: The exchange confirms the order. The adapter pushes an OrderEvent (Status: Open) back to the Engine.
+
+4. Class Structure & Interfaces
+
+4.1. The Event Engine
+
+class EventEngine:
+    def __init__(self):
+        self.queue = Queue()
+        self.handlers = defaultdict(list)
+
+    def register(self, event_type, handler):
+        """Subscribe a function to an event type."""
+        self.handlers[event_type].append(handler)
+
+    def put(self, event):
+        """Push event to queue."""
+        self.queue.put(event)
+
+    def run(self):
+        """Main Loop: Process events forever."""
+        while self.active:
+            event = self.queue.get()
+            for handler in self.handlers[event.type]:
+                handler(event)
+
+
+4.2. The Broker Interface (Abstract)
+
+class Broker(ABC):
+    @abstractmethod
+    def subscribe(self, symbol):
+        pass
+
+    @abstractmethod
+    def place_order(self, order):
+        pass
+
+    @abstractmethod
+    def get_portfolio(self):
+        pass
+
+
+4.3. The Strategy Template
+
+class Strategy(ABC):
+    def __init__(self, engine):
+        self.engine = engine
+
+    def on_tick(self, tick):
+        """Logic for price updates"""
+        pass
+
+    def on_order(self, order):
+        """Logic for order status updates"""
+        pass
+
+    def buy(self, symbol, volume):
+        """Helper to send OrderRequest"""
+        req = OrderRequest(symbol, volume, direction=BUY)
+        self.engine.put(req)
+
+
+5. Development Roadmap
+
+Phase 1: The Core & Simulation (Weeks 1-2)
+
+Goal: A working backtesting engine using CSV data.
+
+Tasks:
+
+Implement EventEngine and Event classes.
+
+Implement Strategy base class.
+
+Build CsvLoader to read historical data.
+
+Build BacktestBroker (Paper Trading) to match orders against CSV data.
+
+Deliverable: A script that runs a "Buy and Hold" strategy on a CSV file and prints the final PnL.
+
+Phase 2: Live Connectivity (Weeks 3-4)
+
+Goal: Connect to a real exchange (Testnet).
+
+Tasks:
+
+Implement BinanceAdapter (or broker of choice) using ccxt.
+
+Map exchange-specific error codes to internal exceptions.
+
+Implement LiveMarketData using WebSockets.
+
+Deliverable: The exact same strategy from Phase 1 running on Binance Testnet.
+
+Phase 3: Risk & Persistence (Weeks 5-6)
+
+Goal: Safety and History.
+
+Tasks:
+
+Create RiskManager class. Implement a "Max Position Size" rule.
+
+Set up a SQLite database.
+
+Create a DatabaseRecorder engine subscriber that saves every Trade and Signal to SQLite.
+
+Deliverable: A bot that refuses to trade if the position is too large and saves all actions to a DB.
+
+Phase 4: Monitoring Interface (Weeks 7-8)
+
+Goal: Visibility.
+
+Tasks:
+
+Build a simple FastAPI wrapper around the SQLite DB.
+
+Build a simple Streamlit or React dashboard.
+
+Add "Stop/Start" buttons to the UI to control the bot engine.
+
+Deliverable: A web URL where you can view your bot's performance from your phone.
