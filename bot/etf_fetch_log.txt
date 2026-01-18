@@ -1,0 +1,238 @@
+/Users/shashank/Dev/personal/comeback/venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+[E 251230 23:09:22 smartConnect:78] Exception while retriving IP Address,using local host IP address: [Errno 8] nodename nor servname provided, or not known
+INFO:config.angel_one_config:Loaded Angel One config from /Users/shashank/Dev/personal/comeback/bot/.env
+INFO:config.angel_one_config:Angel One config loaded for client: AACC061861
+[I 251230 23:09:22 smartConnect:124] in pool
+INFO:__main__:Logging in to Angel One...
+INFO:__main__:✅ Logged in successfully as AACC061861
+INFO:__main__:Searching for ALPHA...
+[I 251230 23:09:23 smartConnect:496] Search successful. Found 15 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: ALPHA-BL, symboltoken: 7415
+    2. exchange: NSE, tradingsymbol: ALPHA-EQ, symboltoken: 7412
+    3. exchange: NSE, tradingsymbol: ALPHA-RL, symboltoken: 7414
+    4. exchange: NSE, tradingsymbol: ALPHA27-N1, symboltoken: 22856
+    5. exchange: NSE, tradingsymbol: ALPHA27-U1, symboltoken: 22857
+    6. exchange: NSE, tradingsymbol: ALPHADRUG-BE, symboltoken: 8166
+    7. exchange: NSE, tradingsymbol: ALPHADRUG-EQ, symboltoken: 85
+    8. exchange: NSE, tradingsymbol: ALPHAETF-BL, symboltoken: 19642
+    9. exchange: NSE, tradingsymbol: ALPHAETF-EQ, symboltoken: 19640
+    10. exchange: NSE, tradingsymbol: ALPHAETF-RL, symboltoken: 19641
+    11. exchange: NSE, tradingsymbol: ALPHAGEO-BE, symboltoken: 14601
+    12. exchange: NSE, tradingsymbol: ALPHAGEO-BL, symboltoken: 14600
+    13. exchange: NSE, tradingsymbol: ALPHAGEO-EQ, symboltoken: 14597
+    14. exchange: NSE, tradingsymbol: ALPHAGEO-IQ, symboltoken: 27393
+    15. exchange: NSE, tradingsymbol: ALPHAGEO-RL, symboltoken: 15463
+INFO:__main__:  ✅ Found: ALPHA -> Token: 7415, Trading Symbol: ALPHA-BL
+INFO:__main__:Searching for ALPL30IETF...
+[I 251230 23:09:25 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: ALPL30IETF-BL, symboltoken: 22346
+    2. exchange: NSE, tradingsymbol: ALPL30IETF-EQ, symboltoken: 22344
+    3. exchange: NSE, tradingsymbol: ALPL30IETF-RL, symboltoken: 22345
+INFO:__main__:  ✅ Found: ALPL30IETF -> Token: 22346, Trading Symbol: ALPL30IETF-BL
+INFO:__main__:Searching for AUTOBEES...
+[I 251230 23:09:27 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: AUTOBEES-BL, symboltoken: 7882
+    2. exchange: NSE, tradingsymbol: AUTOBEES-EQ, symboltoken: 7880
+    3. exchange: NSE, tradingsymbol: AUTOBEES-RL, symboltoken: 7881
+INFO:__main__:  ✅ Found: AUTOBEES -> Token: 7882, Trading Symbol: AUTOBEES-BL
+INFO:__main__:Searching for BANKBEES...
+[I 251230 23:09:28 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: BANKBEES-BL, symboltoken: 12244
+    2. exchange: NSE, tradingsymbol: BANKBEES-EQ, symboltoken: 11439
+    3. exchange: NSE, tradingsymbol: BANKBEES-RL, symboltoken: 30480
+INFO:__main__:  ✅ Found: BANKBEES -> Token: 12244, Trading Symbol: BANKBEES-BL
+INFO:__main__:Searching for BFSI...
+[I 251230 23:09:30 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: BFSI-BL, symboltoken: 5222
+    2. exchange: NSE, tradingsymbol: BFSI-EQ, symboltoken: 5220
+    3. exchange: NSE, tradingsymbol: BFSI-RL, symboltoken: 5221
+INFO:__main__:  ✅ Found: BFSI -> Token: 5222, Trading Symbol: BFSI-BL
+INFO:__main__:Searching for COMMOIETF...
+[I 251230 23:09:32 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: COMMOIETF-BL, symboltoken: 13202
+    2. exchange: NSE, tradingsymbol: COMMOIETF-EQ, symboltoken: 13198
+    3. exchange: NSE, tradingsymbol: COMMOIETF-RL, symboltoken: 13199
+INFO:__main__:  ✅ Found: COMMOIETF -> Token: 13202, Trading Symbol: COMMOIETF-BL
+INFO:__main__:Searching for CONSUMBEES...
+[I 251230 23:09:34 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: CONSUMBEES-BL, symboltoken: 2436
+    2. exchange: NSE, tradingsymbol: CONSUMBEES-EQ, symboltoken: 2435
+    3. exchange: NSE, tradingsymbol: CONSUMBEES-RL, symboltoken: 19317
+INFO:__main__:  ✅ Found: CONSUMBEES -> Token: 2436, Trading Symbol: CONSUMBEES-BL
+INFO:__main__:Searching for CPSEETF...
+[I 251230 23:09:36 smartConnect:496] Search successful. Found 4 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: CPSEETF-BL, symboltoken: 2329
+    2. exchange: NSE, tradingsymbol: CPSEETF-EQ, symboltoken: 2328
+    3. exchange: NSE, tradingsymbol: CPSEETF-RL, symboltoken: 9976
+    4. exchange: NSE, tradingsymbol: CPSEETFNAV-EQ, symboltoken: 5725
+INFO:__main__:  ✅ Found: CPSEETF -> Token: 2329, Trading Symbol: CPSEETF-BL
+INFO:__main__:Searching for EBBETF0433...
+[I 251230 23:09:38 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: EBBETF0433-BL, symboltoken: 13141
+    2. exchange: NSE, tradingsymbol: EBBETF0433-EQ, symboltoken: 13139
+    3. exchange: NSE, tradingsymbol: EBBETF0433-RL, symboltoken: 13140
+INFO:__main__:  ✅ Found: EBBETF0433 -> Token: 13141, Trading Symbol: EBBETF0433-BL
+INFO:__main__:Searching for ESG...
+[I 251230 23:09:39 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: ESG-BL, symboltoken: 1206
+    2. exchange: NSE, tradingsymbol: ESG-EQ, symboltoken: 1200
+    3. exchange: NSE, tradingsymbol: ESG-RL, symboltoken: 1203
+INFO:__main__:  ✅ Found: ESG -> Token: 1206, Trading Symbol: ESG-BL
+INFO:__main__:Searching for FMCGIETF...
+[I 251230 23:09:41 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: FMCGIETF-BL, symboltoken: 5308
+    2. exchange: NSE, tradingsymbol: FMCGIETF-EQ, symboltoken: 5306
+    3. exchange: NSE, tradingsymbol: FMCGIETF-RL, symboltoken: 5307
+INFO:__main__:  ✅ Found: FMCGIETF -> Token: 5308, Trading Symbol: FMCGIETF-BL
+INFO:__main__:Searching for GILT5YBEES...
+[I 251230 23:09:43 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: GILT5YBEES-BL, symboltoken: 3175
+    2. exchange: NSE, tradingsymbol: GILT5YBEES-EQ, symboltoken: 3172
+    3. exchange: NSE, tradingsymbol: GILT5YBEES-RL, symboltoken: 3174
+INFO:__main__:  ✅ Found: GILT5YBEES -> Token: 3175, Trading Symbol: GILT5YBEES-BL
+INFO:__main__:Searching for GOLDBEES...
+[I 251230 23:09:45 smartConnect:496] Search successful. Found 2 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: GOLDBEES-BL, symboltoken: 14429
+    2. exchange: NSE, tradingsymbol: GOLDBEES-EQ, symboltoken: 14428
+INFO:__main__:  ✅ Found: GOLDBEES -> Token: 14429, Trading Symbol: GOLDBEES-BL
+INFO:__main__:Searching for HDFCSML250...
+[I 251230 23:09:47 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: HDFCSML250-BL, symboltoken: 14235
+    2. exchange: NSE, tradingsymbol: HDFCSML250-EQ, symboltoken: 14233
+    3. exchange: NSE, tradingsymbol: HDFCSML250-RL, symboltoken: 14234
+INFO:__main__:  ✅ Found: HDFCSML250 -> Token: 14235, Trading Symbol: HDFCSML250-BL
+INFO:__main__:Searching for HEALTHY...
+[I 251230 23:09:49 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: HEALTHY-BL, symboltoken: 6303
+    2. exchange: NSE, tradingsymbol: HEALTHY-EQ, symboltoken: 6297
+    3. exchange: NSE, tradingsymbol: HEALTHY-RL, symboltoken: 6301
+INFO:__main__:  ✅ Found: HEALTHY -> Token: 6303, Trading Symbol: HEALTHY-BL
+INFO:__main__:Searching for HNGSNGBEES...
+[I 251230 23:09:50 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: HNGSNGBEES-BL, symboltoken: 18285
+    2. exchange: NSE, tradingsymbol: HNGSNGBEES-EQ, symboltoken: 18284
+    3. exchange: NSE, tradingsymbol: HNGSNGBEES-RL, symboltoken: 4946
+INFO:__main__:  ✅ Found: HNGSNGBEES -> Token: 18285, Trading Symbol: HNGSNGBEES-BL
+INFO:__main__:Searching for ICICIB22...
+[I 251230 23:09:52 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: ICICIB22-BL, symboltoken: 525
+    2. exchange: NSE, tradingsymbol: ICICIB22-EQ, symboltoken: 522
+    3. exchange: NSE, tradingsymbol: ICICIB22-RL, symboltoken: 3780
+INFO:__main__:  ✅ Found: ICICIB22 -> Token: 525, Trading Symbol: ICICIB22-BL
+INFO:__main__:Searching for INFRABEES...
+[I 251230 23:09:54 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: INFRABEES-BL, symboltoken: 20073
+    2. exchange: NSE, tradingsymbol: INFRABEES-EQ, symboltoken: 20072
+    3. exchange: NSE, tradingsymbol: INFRABEES-RL, symboltoken: 18047
+INFO:__main__:  ✅ Found: INFRABEES -> Token: 20073, Trading Symbol: INFRABEES-BL
+INFO:__main__:Searching for ITBEES...
+[I 251230 23:09:56 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: ITBEES-BL, symboltoken: 19086
+    2. exchange: NSE, tradingsymbol: ITBEES-EQ, symboltoken: 19084
+    3. exchange: NSE, tradingsymbol: ITBEES-RL, symboltoken: 19085
+INFO:__main__:  ✅ Found: ITBEES -> Token: 19086, Trading Symbol: ITBEES-BL
+INFO:__main__:Searching for JUNIORBEES...
+[I 251230 23:09:58 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: JUNIORBEES-BL, symboltoken: 12526
+    2. exchange: NSE, tradingsymbol: JUNIORBEES-EQ, symboltoken: 10939
+    3. exchange: NSE, tradingsymbol: JUNIORBEES-RL, symboltoken: 30482
+INFO:__main__:  ✅ Found: JUNIORBEES -> Token: 12526, Trading Symbol: JUNIORBEES-BL
+INFO:__main__:Searching for LOWVOLIETF...
+[I 251230 23:10:00 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: LOWVOLIETF-BL, symboltoken: 21255
+    2. exchange: NSE, tradingsymbol: LOWVOLIETF-EQ, symboltoken: 21254
+    3. exchange: NSE, tradingsymbol: LOWVOLIETF-RL, symboltoken: 7642
+INFO:__main__:  ✅ Found: LOWVOLIETF -> Token: 21255, Trading Symbol: LOWVOLIETF-BL
+INFO:__main__:Searching for LTGILTBEES...
+[I 251230 23:10:01 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: LTGILTBEES-BL, symboltoken: 17701
+    2. exchange: NSE, tradingsymbol: LTGILTBEES-EQ, symboltoken: 17700
+    3. exchange: NSE, tradingsymbol: LTGILTBEES-RL, symboltoken: 17596
+INFO:__main__:  ✅ Found: LTGILTBEES -> Token: 17701, Trading Symbol: LTGILTBEES-BL
+INFO:__main__:Searching for MAFANG...
+[I 251230 23:10:03 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: MAFANG-BL, symboltoken: 3510
+    2. exchange: NSE, tradingsymbol: MAFANG-EQ, symboltoken: 3507
+    3. exchange: NSE, tradingsymbol: MAFANG-RL, symboltoken: 3508
+INFO:__main__:  ✅ Found: MAFANG -> Token: 3510, Trading Symbol: MAFANG-BL
+INFO:__main__:Searching for MAKEINDIA...
+[I 251230 23:10:05 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: MAKEINDIA-BL, symboltoken: 7981
+    2. exchange: NSE, tradingsymbol: MAKEINDIA-EQ, symboltoken: 7979
+    3. exchange: NSE, tradingsymbol: MAKEINDIA-RL, symboltoken: 7980
+INFO:__main__:  ✅ Found: MAKEINDIA -> Token: 7981, Trading Symbol: MAKEINDIA-BL
+INFO:__main__:Searching for MID150BEES...
+[I 251230 23:10:07 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: MID150BEES-BL, symboltoken: 8507
+    2. exchange: NSE, tradingsymbol: MID150BEES-EQ, symboltoken: 8506
+    3. exchange: NSE, tradingsymbol: MID150BEES-RL, symboltoken: 17597
+INFO:__main__:  ✅ Found: MID150BEES -> Token: 8507, Trading Symbol: MID150BEES-BL
+INFO:__main__:Searching for MIDCAP...
+[I 251230 23:10:09 smartConnect:496] Search successful. Found 15 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: MIDCAP-BL, symboltoken: 8079
+    2. exchange: NSE, tradingsymbol: MIDCAP-EQ, symboltoken: 8077
+    3. exchange: NSE, tradingsymbol: MIDCAP-RL, symboltoken: 8078
+    4. exchange: NSE, tradingsymbol: MIDCAPADD-BL, symboltoken: 760358
+    5. exchange: NSE, tradingsymbol: MIDCAPADD-EQ, symboltoken: 760356
+    6. exchange: NSE, tradingsymbol: MIDCAPADD-RL, symboltoken: 760357
+    7. exchange: NSE, tradingsymbol: MIDCAPBETA-BL, symboltoken: 18352
+    8. exchange: NSE, tradingsymbol: MIDCAPBETA-EQ, symboltoken: 18347
+    9. exchange: NSE, tradingsymbol: MIDCAPBETA-RL, symboltoken: 18351
+    10. exchange: NSE, tradingsymbol: MIDCAPETF-BL, symboltoken: 8420
+    11. exchange: NSE, tradingsymbol: MIDCAPETF-EQ, symboltoken: 8413
+    12. exchange: NSE, tradingsymbol: MIDCAPETF-RL, symboltoken: 8416
+    13. exchange: NSE, tradingsymbol: MIDCAPIETF-BL, symboltoken: 17154
+    14. exchange: NSE, tradingsymbol: MIDCAPIETF-EQ, symboltoken: 17152
+    15. exchange: NSE, tradingsymbol: MIDCAPIETF-RL, symboltoken: 17153
+INFO:__main__:  ✅ Found: MIDCAP -> Token: 8079, Trading Symbol: MIDCAP-BL
+INFO:__main__:Searching for MIDSMALL...
+[I 251230 23:10:10 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: MIDSMALL-BL, symboltoken: 23857
+    2. exchange: NSE, tradingsymbol: MIDSMALL-EQ, symboltoken: 23855
+    3. exchange: NSE, tradingsymbol: MIDSMALL-RL, symboltoken: 23856
+INFO:__main__:  ✅ Found: MIDSMALL -> Token: 23857, Trading Symbol: MIDSMALL-BL
+INFO:__main__:Searching for MNC...
+[I 251230 23:10:12 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: MNC-BL, symboltoken: 10678
+    2. exchange: NSE, tradingsymbol: MNC-EQ, symboltoken: 10676
+    3. exchange: NSE, tradingsymbol: MNC-RL, symboltoken: 10677
+INFO:__main__:  ✅ Found: MNC -> Token: 10678, Trading Symbol: MNC-BL
+INFO:__main__:Searching for MOM100...
+[I 251230 23:10:14 smartConnect:496] Search successful. Found 4 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: MOM100-BL, symboltoken: 21424
+    2. exchange: NSE, tradingsymbol: MOM100-EQ, symboltoken: 21423
+    3. exchange: NSE, tradingsymbol: MOM100-RL, symboltoken: 9979
+    4. exchange: NSE, tradingsymbol: MOM100INAV-EQ, symboltoken: 10122
+INFO:__main__:  ✅ Found: MOM100 -> Token: 21424, Trading Symbol: MOM100-BL
+INFO:__main__:Searching for MOM30IETF...
+[I 251230 23:10:16 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: MOM30IETF-BL, symboltoken: 10587
+    2. exchange: NSE, tradingsymbol: MOM30IETF-EQ, symboltoken: 10585
+    3. exchange: NSE, tradingsymbol: MOM30IETF-RL, symboltoken: 10586
+INFO:__main__:  ✅ Found: MOM30IETF -> Token: 10587, Trading Symbol: MOM30IETF-BL
+INFO:__main__:Searching for MON100...
+[I 251230 23:10:18 smartConnect:496] Search successful. Found 4 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: MON100-BL, symboltoken: 22740
+    2. exchange: NSE, tradingsymbol: MON100-EQ, symboltoken: 22739
+    3. exchange: NSE, tradingsymbol: MON100-RL, symboltoken: 30486
+    4. exchange: NSE, tradingsymbol: MON100INAV-EQ, symboltoken: 10130
+INFO:__main__:  ✅ Found: MON100 -> Token: 22740, Trading Symbol: MON100-BL
+INFO:__main__:Searching for MONIFTY500...
+[I 251230 23:10:20 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: MONIFTY500-BL, symboltoken: 19242
+    2. exchange: NSE, tradingsymbol: MONIFTY500-EQ, symboltoken: 19237
+    3. exchange: NSE, tradingsymbol: MONIFTY500-RL, symboltoken: 19241
+INFO:__main__:  ✅ Found: MONIFTY500 -> Token: 19242, Trading Symbol: MONIFTY500-BL
+INFO:__main__:Searching for MOREALTY...
+[I 251230 23:10:21 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: MOREALTY-BL, symboltoken: 23186
+    2. exchange: NSE, tradingsymbol: MOREALTY-EQ, symboltoken: 23184
+    3. exchange: NSE, tradingsymbol: MOREALTY-RL, symboltoken: 23185
+INFO:__main__:  ✅ Found: MOREALTY -> Token: 23186, Trading Symbol: MOREALTY-BL
+INFO:__main__:Searching for MOVALUE...
+[I 251230 23:10:23 smartConnect:496] Search successful. Found 3 trading symbols for the given query:
+    1. exchange: NSE, tradingsymbol: MOVALUE-BL, symboltoken: 10829
+    2. exchange: NSE, tradingsymbol: MOVALUE-EQ, symboltoken: 10825
+    3. exchange: NSE, tradingsymbol: MOVALUE-RL, symboltoken: 10826
+INFO:__main__:  ✅ Found: MOVALUE -> Token: 10829, Trading Symbol: MOVALUE-BL

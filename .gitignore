@@ -47,3 +47,5 @@ htmlcov/
 # Jupyter
 .ipynb_checkpoints/
 
+# Others
+archive/

@@ -2,9 +2,10 @@ from datetime import datetime
 
 class EventType:
     """
-    Constants for all standard event types in the system 
+    Constants for all standard event types in the system
     """
     TICK = 'EVENT_TICK'     # Market Data Update
+    BAR = 'EVENT_BAR'       # End-of-period bar (candle) data
     SIGNAL = 'EVENT_SIGNAL' # Strategy Generated Buy/Sell Signal
     ORDER = 'EVENT_ORDER'   # Order Status Update (Submitted, Filled, Cancelled)
     TRADE = 'EVENT_TRADE'   # System Logs (error, info)
